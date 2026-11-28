@@ -1,0 +1,100 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "id42-work-github"
+version = "0.1.0"
+description = "GitHub connector for ID42 Work: governed capabilities over the GitHub REST API."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "ID42 Studio", email = "talkid42studio@gmail.com" }]
+maintainers = [{ name = "ID42 Studio", email = "talkid42studio@gmail.com" }]
+keywords = ["id42", "github", "governance", "capabilities", "idempotency"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
+    "Typing :: Typed",
+]
+dependencies = [
+    "httpx>=0.28,<1",
+    "id42-work>=0.1.0rc2,<0.2",
+]
+
+[project.urls]
+Homepage = "https://github.com/ID42Studio/id42-work-github"
+Repository = "https://github.com/ID42Studio/id42-work-github"
+Documentation = "https://github.com/ID42Studio/id42-work-github/blob/main/docs/reconciliation.md"
+Issues = "https://github.com/ID42Studio/id42-work-github/issues"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=5.0",
+    "pyright>=1.1.390",
+    "ruff>=0.8",
+]
+
+[tool.uv.sources]
+id42-work = { git = "https://github.com/ID42Studio/id42-work.git", rev = "ae07623aa67c0b5d0535cb58f6a2e2b204736e50" }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/id42_work_github"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/", "tests/", "examples/", "docs/", "README.md", "LICENSE", "CHANGELOG.md", "SECURITY.md"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = ["-ra", "--strict-markers", "--strict-config", "--cov"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+source = ["id42_work_github"]
+branch = true
+relative_files = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 100
+exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests", "examples"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F", "I", "B", "UP", "SIM", "C4", "RUF", "PT", "TID", "ANN", "S", "BLE", "RET", "PL",
+]
+ignore = ["PLR0913"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "ANN", "PLR2004", "PLR0911", "PLR0912", "PLR0915", "E501", "PT018"]
+"examples/**" = ["T201", "S105", "S106"]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.pyright]
+include = ["src", "tests", "examples"]
+pythonVersion = "3.11"
+typeCheckingMode = "standard"
+strict = ["src"]
+venvPath = "."
+venv = ".venv"
