@@ -27,7 +27,7 @@ classifiers = [
 ]
 dependencies = [
     "httpx>=0.28,<1",
-    "id42-work>=0.1.0rc2,<0.2",
+    "id42-work>=0.1.0,<0.2",
 ]
 
 [project.urls]
@@ -46,7 +46,7 @@ dev = [
 ]
 
 [tool.uv.sources]
-id42-work = { git = "https://github.com/ID42Studio/id42-work.git", rev = "ae07623aa67c0b5d0535cb58f6a2e2b204736e50" }
+id42-work = { git = "https://github.com/ID42Studio/id42-work.git", tag = "v0.1.0" }
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/id42_work_github"]

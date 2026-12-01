@@ -97,7 +97,7 @@ jobs:
         run: |
           uv venv /tmp/wheel-env
           uv pip install --python /tmp/wheel-env \
-            "id42-work @ git+https://github.com/ID42Studio/id42-work.git@ae07623aa67c0b5d0535cb58f6a2e2b204736e50" \
+            "id42-work @ git+https://github.com/ID42Studio/id42-work.git@v0.1.0" \
             dist/*.whl
           /tmp/wheel-env/bin/python -c "import id42_work_github; print(id42_work_github.__version__)"
           /tmp/wheel-env/bin/python examples/governed_issue.py
