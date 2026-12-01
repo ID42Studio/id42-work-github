@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.11"
 
 [[package]]
@@ -207,8 +207,8 @@ wheels = [
 
 [[package]]
 name = "id42-work"
-version = "0.1.0rc2"
-source = { git = "https://github.com/ID42Studio/id42-work.git?rev=ae07623aa67c0b5d0535cb58f6a2e2b204736e50#ae07623aa67c0b5d0535cb58f6a2e2b204736e50" }
+version = "0.1.0"
+source = { git = "https://github.com/ID42Studio/id42-work.git?tag=v0.1.0#2db8eaf27c896b5fa9c48e90a511b82171c0cfca" }
 dependencies = [
     { name = "pydantic" },
 ]
@@ -234,7 +234,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "httpx", specifier = ">=0.28,<1" },
-    { name = "id42-work", git = "https://github.com/ID42Studio/id42-work.git?rev=ae07623aa67c0b5d0535cb58f6a2e2b204736e50" },
+    { name = "id42-work", git = "https://github.com/ID42Studio/id42-work.git?tag=v0.1.0" },
 ]
 
 [package.metadata.requires-dev]

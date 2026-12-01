@@ -7,14 +7,13 @@ not merge, delete, or push.
 
 ## Install
 
-The package needs Python 3.11+ and ID42 Work `0.1.0rc2`
-(`ae07623aa67c0b5d0535cb58f6a2e2b204736e50`).
+The package needs Python 3.11+ and ID42 Work `0.1.0` (git tag `v0.1.0`).
 
 ```bash
 uv sync --all-groups --locked
 ```
 
-`id42-work` is not on PyPI yet. The lockfile pins that git revision.
+`id42-work` is not on PyPI yet. The lockfile pins that git tag.
 
 ## Configuration
 

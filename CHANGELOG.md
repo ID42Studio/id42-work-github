@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-01
+
+### Changed
+
+- Depend on ID42 Work `0.1.0` through its git tag `v0.1.0` (`>=0.1.0,<0.2`),
+  instead of an untagged pre-release commit.
+
 ### Added
 
 - v0 GitHub connector for ID42 Work over the REST API (`httpx`).
